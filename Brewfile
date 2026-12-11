@@ -22,6 +22,8 @@ brew 'opencode'
 brew 'starship'
 brew 'stow'
 brew 'tmux'
+brew 'zsh-autosuggestions'
+brew 'zsh-syntax-highlighting'
 
 cask 'nikitabobko/tap/aerospace'
 cask 'ghostty'

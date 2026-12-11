@@ -5,12 +5,14 @@ export CARAPACE_BRIDGES='zsh'
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export EDITOR="nvim"
+export VISUAL="nvim"
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+export ZSH_AUTOSUGGEST_STRATEGY=(history)
 
 # ====== History ======
 HISTFILE=$HOME/.zsh_history
-HISTSIZE=1000000
-SAVEHIST=1000000
+HISTSIZE=10000
+SAVEHIST=10000
 
 setopt SHARE_HISTORY          # Share history between sessions
 setopt APPEND_HISTORY         # Append to history file
@@ -30,19 +32,6 @@ eval_if_exists() {
   (( $+commands[$1] )) && eval "$2"
 }
 
-zsh_add_plugin() {
-  local PLUGIN_NAME=$(echo $1 | cut -d "/" -f 2)
-  local PLUGIN_DIR="$XDG_CONFIG_HOME/zsh/plugins/$PLUGIN_NAME"
-
-  if [ ! -d "$PLUGIN_DIR" ]; then
-    git clone "https://github.com/$1.git" "$PLUGIN_DIR"
-  fi
-
-  for file in "$PLUGIN_DIR/$PLUGIN_NAME.plugin.zsh" "$PLUGIN_DIR/$PLUGIN_NAME.zsh"; do
-    [ -f "$file" ] && source "$file" && break
-  done
-}
-
 # ====== Completions ======
 autoload -Uz compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
@@ -58,10 +47,14 @@ eval_if_exists fzf 'eval "$(fzf --zsh)"'
 eval_if_exists carapace 'source <(carapace _carapace)'
 eval_if_exists starship 'eval "$(starship init zsh)"'
 
-# ====== Plugins ======
-zsh_add_plugin "zsh-users/zsh-autosuggestions"
-zsh_add_plugin "michaelAquilina/zsh-you-should-use"
-zsh_add_plugin "zsh-users/zsh-syntax-highlighting"
+# ====== Plugins (Homebrew-managed, see Brewfile) ======
+# Guarded: shell still works before `brew bundle` has been run.
+# zsh-syntax-highlighting must be sourced last.
+[ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] \
+  && source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+export ZSH_HIGHLIGHT_HIGHLIGHTERS_DIR="${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/highlighters"
+[ -f "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] \
+  && source "${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # ====== Aliases ======
 # Navigation & LS
@@ -72,7 +65,6 @@ alias la="eza --color=always --icons --no-time --git --long --all"
 # Tools
 alias cat="bat --paging=never --wrap=never --style=plain"
 alias lg="lazygit -ucd ~/.config/lazygit/"
-alias vim="nvim"
 alias oc="opencode"
 alias j="just"
 

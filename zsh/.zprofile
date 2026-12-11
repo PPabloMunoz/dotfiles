@@ -12,9 +12,10 @@ elif [ -x /usr/local/bin/brew ]; then
   eval "$(/usr/local/bin/brew shellenv zsh)"
 fi
 
-# Java 25 (brew openjdk@25) — set JAVA_HOME before adding to PATH
-export JAVA_HOME="$(/usr/libexec/java_home -v 25 2>/dev/null)"
-export CPPFLAGS="-I/opt/homebrew/opt/openjdk@25/include"
+# Java 25 (brew openjdk@25) — derive from HOMEBREW_PREFIX (set by shellenv
+# above) instead of forking /usr/libexec/java_home on every login
+export JAVA_HOME="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home"
+export CPPFLAGS="-I${HOMEBREW_PREFIX:-/opt/homebrew}/opt/openjdk@25/include"
 
 typeset -U path
 path=(
