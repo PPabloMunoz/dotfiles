@@ -1,87 +1,80 @@
 # dotfiles
 
-Personal dotfiles managed with [GNU stow](https://www.gnu.org/software/stow/).
+Personal dotfiles **(macOS-first)** managed with [GNU stow](https://www.gnu.org/software/stow/).
 
 ## Layout
 
-Each config has its own package directory at the repo root. Stow creates symlinks from `$HOME` into these directories.
+Each config is its own package directory at the repo root; stow symlinks it into `$HOME`.
 
 ```
 .
-├── zsh/                          → ~/.zshrc
+├── zsh/                          → ~/.zshrc, ~/.zprofile
 ├── git/                          → ~/.gitconfig
 ├── nvim/                         → ~/.config/nvim/
 ├── ghostty/                      → ~/.config/ghostty/
 ├── aerospace/                    → ~/.config/aerospace/ (macOS only)
-├── lazygit/                      → ~/.config/lazygit/
+├── linearmouse/                  → ~/.config/linearmouse/
 ├── tmux/                         → ~/.config/tmux/
 ├── starship/                     → ~/.config/starship.toml
 ├── Brewfile                      → Homebrew packages (not stowed)
-├── install-treesitter-parsers.sh → Utility (not stowed)
+├── install.sh                    → Full bootstrap (not stowed)
+├── macos.sh                      → macOS `defaults` (not stowed)
+├── justfile                      → Task runner shortcuts (not stowed)
 └── README.md                     → Docs (not stowed)
 ```
 
+Not tracked (machine-local, copy manually if needed):
+- `~/.config/lazygit/` — lazygit config/state (aliases pass `-ucd ~/.config/lazygit/`)
+- `~/.zshrc.local` — generated blocks (Bun, pnpm, Kiri); sourced by `.zshrc` if present
+- `~/.gitconfig-university` — referenced by the `includeIf` in `git/.gitconfig`
+- *OpenMono Nerd* font — not in Homebrew; install manually for Ghostty
+
 ## Getting started
 
-### 1. Clone
+### Automated (new Mac)
 
 ```sh
 git clone https://github.com/pablomunoz/dotfiles ~/.local/share/dotfiles
+cd ~/.local/share/dotfiles
+./install.sh        # Xcode CLT → brew bundle → backup + stow → fnm/corepack → macos.sh
 ```
 
-### 2. Install packages (macOS)
+### Manual
 
 ```sh
 cd ~/.local/share/dotfiles
 brew bundle
-```
 
-### 3. Back up existing dotfiles
-
-Stow won't overwrite existing files. Back them up first:
-
-```sh
+# Back up existing files stow would collide with
 mkdir -p ~/.dotfiles-backup
-for f in ~/.zshrc ~/.gitconfig ~/.config/nvim ~/.config/ghostty \
-         ~/.config/lazygit ~/.config/tmux ~/.config/starship.tom; do
-  [ -e "$f" ] && mv "$f" ~/.dotfiles-backup/
+for f in ~/.zshrc ~/.zprofile ~/.gitconfig ~/.config/nvim ~/.config/ghostty \
+         ~/.config/tmux ~/.config/starship.toml ~/.config/aerospace \
+         ~/.config/linearmouse; do
+  [ -e "$f" ] && [ ! -L "$f" ] && mv "$f" ~/.dotfiles-backup/
 done
-[ -e ~/.config/aerospace ] && mv ~/.config/aerospace ~/.dotfiles-backup/
-```
 
-### 4. Deploy
+# Deploy
+stow -t ~ zsh git nvim ghostty tmux starship linearmouse aerospace  # aerospace: macOS only
 
-```sh
-cd ~/.local/share/dotfiles
-stow -t ~ zsh git nvim ghostty lazygit tmux starship
+# Node: fnm is canonical (no brew node/pnpm)
+fnm install --lts && fnm default lts-latest && corepack enable
 
-# macOS only
-stow -t ~ aerospace
+# macOS defaults
+./macos.sh
 ```
 
 ## Cheatsheet
 
+`just` wraps the common commands (`just stow`, `just unstow`, `just bundle`, `just macos`, `just nvim-sync`):
+
 ```sh
-# Deploy all
-cd ~/.local/share/dotfiles
-stow -t ~ zsh git nvim ghostty lazygit tmux starship
-stow -t ~ aerospace                        # macOS only
-
-# Deploy a single package
-stow -t ~ git                              # ~/.gitconfig only
-stow -t ~ nvim                             # ~/.config/nvim/ only
-
-# Remove symlinks (unstow)
-stow -D -t ~ zsh git nvim ghostty lazygit tmux starship
-
-# Unstow a single package
-stow -D -t ~ nvim
-
-# Re-stow (remove + re-create)
-stow -R -t ~ <package>
-
-# See what stow would do
-stow -n -t ~ <package>
+stow -t ~ zsh git nvim ghostty tmux starship linearmouse aerospace  # deploy all
+stow -t ~ git                # deploy one package
+stow -D -t ~ nvim            # unstow one package
+stow -R -t ~ nvim            # re-stow
+stow -n -t ~ nvim            # dry run
+brew bundle                  # install/upgrade packages
+brew bundle check            # verify Brewfile matches machine
 ```
 
 ## Adding a new config

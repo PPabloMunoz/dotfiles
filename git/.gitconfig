@@ -1,6 +1,5 @@
 [user]
     email=pablomunoz@pablomunoz.dev
-    username=Pablo Muñoz
     name=Pablo Muñoz
     signingkey = ~/.ssh/id_ed25519
 

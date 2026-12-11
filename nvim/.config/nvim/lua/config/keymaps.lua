@@ -5,8 +5,7 @@
 -- use jk to exit insert mode
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
 
--- use oil.nvim instead of the snacks explorer for <leader>e
-vim.keymap.set("n", "<leader>e", "<CMD>Oil<CR>", { desc = "Open oil" })
+-- (<leader>e for oil.nvim is bound in lua/plugins/oil.lua)
 
 -- use fff.nvim instead of the snacks smart picker for <leader><space>
 vim.keymap.set("n", "<leader><space>", function()

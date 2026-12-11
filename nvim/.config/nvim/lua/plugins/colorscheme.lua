@@ -1,12 +1,12 @@
 return {
-  -- add gruvbox
+  -- add tokyonight
   {
     "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
     opts = {},
   },
-  -- Configure LazyVim to load gruvbox
+  -- Configure LazyVim to load tokyonight-night
   {
     "LazyVim/LazyVim",
     opts = {

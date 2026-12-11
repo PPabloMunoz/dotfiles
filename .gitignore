@@ -2,3 +2,6 @@
 *.swp
 *.swo
 *~
+# Machine-local, never track
+.zshrc.local
+.gitconfig-university

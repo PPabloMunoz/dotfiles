@@ -1,39 +1,38 @@
-tap "jesseduffield/lazygit"
-tap "libsql/sqld"
-tap "nikitabobko/tap"
-tap "tursodatabase/tap"
+tap 'jesseduffield/lazygit'
+tap 'nikitabobko/tap'
 
-brew "bat"
-brew "carapace"
-brew "eza"
-brew "fastfetch"
-brew "fd"
-brew "fnm"
-brew "fzf"
-brew "go"
-brew "htop"
-brew "jq"
-brew "just"
-brew "lazygit"
-brew "mactop"
-brew "neovim"
-brew "node"
-brew "ripgrep"
-brew "opencode"
-brew "pnpm"
-brew "starship"
-brew "stow"
-brew "tmux"
-brew "zoxide"
+brew 'bat'
+brew 'carapace'
+brew 'eza'
+brew 'fastfetch'
+brew 'fd'
+brew 'fnm'
+brew 'fzf'
+brew 'go'
+brew 'htop'
+brew 'jq'
+brew 'just'
+brew 'lazygit'
+brew 'libpq'
+brew 'mactop'
+brew 'neovim'
+brew 'openjdk@25'
+brew 'ripgrep'
+brew 'opencode'
+brew 'starship'
+brew 'stow'
+brew 'tmux'
 
-cask "nikitabobko/tap/aerospace"
-cask "ghostty"
-cask "helium-browser"
-cask "orbstack"
-cask "raycast"
-cask "stats"
+cask 'nikitabobko/tap/aerospace'
+cask 'ghostty'
+cask 'helium-browser'
+cask 'linearmouse'
+cask 'orbstack'
+cask 'raycast'
+cask 'stats'
 
-go "github.com/air-verse/air"
-go "github.com/melkeydev/go-blueprint"
-go "github.com/golangci/golangci-lint/cmd/golangci-lint"
-go "golang.org/x/tools/gopls"
+# Node is managed by fnm (see install.sh: fnm install --lts + corepack for pnpm).
+# Fonts are installed manually (OpenMono Nerd not in Homebrew) — see README.
+
+go 'github.com/golangci/golangci-lint/cmd/golangci-lint'
+go 'golang.org/x/tools/gopls'
