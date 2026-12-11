@@ -1,18 +1,21 @@
+# Ghostty — TokyoNight Night, opaque, minimalist (matches tmux/Nvim/Starship)
+
 theme = TokyoNight Night
-cursor-text = #1C1C24
-mouse-hide-while-typing = true
 
 font-family = "OpenMono Nerd"
 font-thicken = true
-
 font-size = 19
-background-blur-radius = 20
-window-decoration = false
-macos-option-as-alt = true
 
+window-decoration = false
+window-padding-x = 8
+window-padding-y = 8
+
+mouse-hide-while-typing = true
 shell-integration = zsh
 
-# macOS: global quick-terminal toggle (Ctrl+`)
+macos-option-as-alt = true
+
+# macOS global quick terminal (Ctrl+`)
 keybind = global:ctrl+`=toggle_quick_terminal
 quick-terminal-position = top
 quick-terminal-autohide = true
