@@ -12,6 +12,11 @@ vim.keymap.set("n", "<leader><space>", function()
   require("fff").find_files()
 end, { desc = "Find files (fff)" })
 
+-- use fff.nvim live_grep instead of the snacks grep for <leader>/
+vim.keymap.set("n", "<leader>/", function()
+  require("fff").live_grep()
+end, { desc = "Grep (fff)" })
+
 -- remove LazyVim's buffer-navigation / buffer-management keymaps
 local function unmap(mode, lhs)
   if vim.fn.maparg(lhs, mode) ~= "" then

@@ -1,8 +1,8 @@
 return {
-  -- disable bufferline.nvim (the tab bar at the top)
+  -- no buffer tabs: buffers are not used as tabs here
   { "akinsho/bufferline.nvim", enabled = false },
 
-  -- disable the snacks buffer-picker keymaps
+  -- no buffer picker either
   {
     "folke/snacks.nvim",
     keys = {
