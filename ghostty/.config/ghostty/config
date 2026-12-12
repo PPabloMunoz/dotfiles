@@ -14,8 +14,3 @@ mouse-hide-while-typing = true
 shell-integration = zsh
 
 macos-option-as-alt = true
-
-# macOS global quick terminal (Ctrl+`)
-keybind = global:ctrl+`=toggle_quick_terminal
-quick-terminal-position = top
-quick-terminal-autohide = true
