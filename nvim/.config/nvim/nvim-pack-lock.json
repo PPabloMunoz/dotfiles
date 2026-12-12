@@ -1,0 +1,32 @@
+{
+  "plugins": {
+    "SchemaStore.nvim": {
+      "rev": "a02148073a242717b74c814b3f309ac96178d1ca",
+      "src": "https://github.com/b0o/SchemaStore.nvim"
+    },
+    "fff": {
+      "rev": "00999514be020a3b5236131849c85206681cbf72",
+      "src": "https://github.com/dmtrKovalenko/fff"
+    },
+    "mason.nvim": {
+      "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
+      "src": "https://github.com/mason-org/mason.nvim"
+    },
+    "mini.icons": {
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "oil.nvim": {
+      "rev": "a4f13bead0adbae0744ed8b9920144c9852e8a0f",
+      "src": "https://github.com/stevearc/oil.nvim"
+    },
+    "tokyonight.nvim": {
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    },
+    "vim-tmux-navigator": {
+      "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
+      "src": "https://github.com/christoomey/vim-tmux-navigator"
+    }
+  }
+}

@@ -34,4 +34,4 @@ macos:
 
 # Sync Neovim plugins
 nvim-sync:
-    nvim --headless "+Lazy! sync" +qa
+    nvim --headless -c 'lua vim.pack.update(nil, { force = true })' -c qa
