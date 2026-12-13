@@ -1,5 +1,4 @@
 tap 'jesseduffield/lazygit'
-tap 'nikitabobko/tap'
 
 brew 'bat'
 brew 'carapace'
@@ -25,16 +24,11 @@ brew 'tmux'
 brew 'zsh-autosuggestions'
 brew 'zsh-syntax-highlighting'
 
-cask 'nikitabobko/tap/aerospace'
+cask 'omniwm'
 cask 'ghostty'
+cask 'firefox'
 cask 'helium-browser'
 cask 'linearmouse'
-cask 'orbstack'
-cask 'raycast'
-cask 'stats'
-
-# Node is managed by fnm (see install.sh: fnm install --lts + corepack for pnpm).
-# Fonts are installed manually (OpenMono Nerd not in Homebrew) — see README.
 
 go 'github.com/golangci/golangci-lint/cmd/golangci-lint'
 go 'golang.org/x/tools/gopls'
