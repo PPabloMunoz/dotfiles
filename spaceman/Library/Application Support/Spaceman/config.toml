@@ -39,6 +39,10 @@ bundle_id = "org.mozilla.firefox"
 title_contains = "Bitwarden"
 action = "float"
 
+[[rules]]
+bundle_id = "com.bitwarden.desktop"
+action = "float"
+
 [labs]
 focus_border = true
 dim_inactive_displays = true
