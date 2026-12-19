@@ -34,6 +34,11 @@ action = "float"
 bundle_id = "com.apple.ActivityMonitor"
 action = "float"
 
+[[rules]]
+bundle_id = "org.mozilla.firefox"
+title_contains = "Bitwarden"
+action = "float"
+
 [labs]
 focus_border = true
 dim_inactive_displays = true
