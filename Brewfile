@@ -33,6 +33,7 @@ cask 'ghostty'
 cask 'firefox'
 cask 'helium-browser'
 cask 'linearmouse'
+cask 'stats'
 cask 'anomalyco/tap/spaceman'
 
 go 'golang.org/x/tools/gopls'
