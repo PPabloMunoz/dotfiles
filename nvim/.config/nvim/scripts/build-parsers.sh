@@ -7,7 +7,7 @@
 #
 #   ${XDG_DATA_HOME:-~/.local/share}/nvim/site/parser/<lang>.so
 #
-# Requires: git, a C compiler, and the tree-sitter CLI (brew install tree-sitter).
+# Requires: git, a C compiler, and the tree-sitter CLI (brew install tree-sitter-cli).
 # Queries are vendored under ../queries in this repo; this script only
 # builds the compiled parsers. Re-run after a Neovim major upgrade to check
 # parser ABI compatibility (language_version).

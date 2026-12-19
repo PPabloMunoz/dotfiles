@@ -37,3 +37,7 @@ macos:
 # Sync Neovim plugins
 nvim-sync:
     nvim --headless -c 'lua vim.pack.update(nil, { force = true })' -c qa
+
+# Build Treesitter parsers for nvim queries/ (machine-local .so files)
+nvim-parsers:
+    ./nvim/.config/nvim/scripts/build-parsers.sh

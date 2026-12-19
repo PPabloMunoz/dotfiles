@@ -10,8 +10,9 @@
 --   mini.icons             file-type icons for oil and fff
 --   vim-tmux-navigator     <C-hjkl> across vim/tmux panes (plugin defaults)
 --   tokyonight.nvim        tokyonight-night colorscheme
---   mason.nvim             LSP server binaries (gopls, jsonls)
---   SchemaStore.nvim       JSON schema catalog data for jsonls
+--   mason.nvim             LSP/formatter binaries (gopls, jsonls, ts_ls, astro, ...)
+--   SchemaStore.nvim       JSON schema catalog data for jsonls/yamlls
+--   conform.nvim           formatting (prettierd, taplo, sqlfluff; LSP fallback)
 --
 -- Treesitter: the engine is built-in (vim.treesitter). Parsers are .so
 -- files built by scripts/build-parsers.sh into site/parser/ of the data
@@ -103,11 +104,12 @@ vim.pack.add({
   "https://github.com/folke/tokyonight.nvim",
   "https://github.com/mason-org/mason.nvim",
   "https://github.com/b0o/SchemaStore.nvim",
+  "https://github.com/stevearc/conform.nvim",
 })
 
--- Mason: installs LSP server binaries into stdpath("data")/mason/bin, which
--- setup() prepends to PATH, so vim.lsp configs below resolve gopls/jsonls
--- from Mason. Missing servers are installed asynchronously at startup
+-- Mason: installs LSP server/formatter binaries into stdpath("data")/mason/bin,
+-- which setup() prepends to PATH, so the vim.lsp configs below resolve their
+-- servers from Mason. Missing packages are installed asynchronously at startup
 -- (also after a registry refresh, for a brand-new machine).
 require("mason").setup({ PATH = "prepend" })
 
@@ -117,8 +119,21 @@ local function ensure_mason_packages()
     return
   end
   local function install_missing()
-    -- registry names: json-lsp provides the vscode-json-language-server binary
-    for _, name in ipairs({ "gopls", "json-lsp" }) do
+    -- Registry names (binaries differ): json-lsp -> vscode-json-language-server,
+    -- css-lsp -> vscode-css-language-server, astro-language-server -> astro-ls.
+    -- prettierd/sqlfluff are formatter-only (used by Conform, below).
+    for _, name in ipairs({
+      "gopls",
+      "json-lsp",
+      "astro-language-server",
+      "typescript-language-server",
+      "css-lsp",
+      "yaml-language-server",
+      "taplo",
+      "sqls",
+      "prettierd",
+      "sqlfluff",
+    }) do
       local pkg_ok, pkg = pcall(mr.get_package, name)
       if pkg_ok and not pkg:is_installed() and not (pkg.is_installing and pkg:is_installing()) then
         pkg:install()
@@ -221,8 +236,7 @@ vim.diagnostic.config({
 })
 
 -- LSP: gopls -------------------------------------------------------------------
--- Only Go gets a server for now. Adding another language later is one more
--- vim.lsp.config() block like this (cmd must be on PATH; no Mason).
+-- Servers below resolve their binaries from Mason (see ensure_mason_packages).
 
 vim.lsp.config("gopls", {
   cmd = { "gopls" },
@@ -302,6 +316,102 @@ vim.lsp.config("jsonls", {
   },
 })
 vim.lsp.enable("jsonls")
+
+-- Web stack: TypeScript/JavaScript (ts_ls), Astro, CSS (cssls). All binaries
+-- come from Mason (see ensure_mason_packages above).
+vim.lsp.config("ts_ls", {
+  cmd = { "typescript-language-server", "--stdio" },
+  filetypes = { "javascript", "typescript", "javascriptreact", "typescriptreact" },
+  root_markers = { "package.json", "tsconfig.json", "jsconfig.json", ".git" },
+})
+vim.lsp.enable("ts_ls")
+
+vim.lsp.config("astro", {
+  cmd = { "astro-ls", "--stdio" },
+  filetypes = { "astro" },
+  root_markers = { "astro.config.*", "package.json", ".git" },
+  -- astro-ls refuses to initialize without a tsdk; point it at the TypeScript
+  -- library bundled with Mason's typescript-language-server so it also works
+  -- in projects without their own typescript dependency.
+  init_options = {
+    typescript = {
+      tsdk = vim.fn.stdpath("data")
+        .. "/mason/packages/typescript-language-server/node_modules/typescript/lib",
+    },
+  },
+})
+vim.lsp.enable("astro")
+
+vim.lsp.config("cssls", {
+  cmd = { "vscode-css-language-server", "--stdio" },
+  filetypes = { "css", "scss", "less" },
+  settings = {
+    css = { validate = true },
+    scss = { validate = true },
+    less = { validate = true },
+  },
+})
+vim.lsp.enable("cssls")
+
+-- TOML (taplo, also the formatter) and YAML (yamlls + SchemaStore catalog,
+-- like jsonls above).
+vim.lsp.config("taplo", {
+  cmd = { "taplo", "lsp", "stdio" },
+  filetypes = { "toml" },
+  root_markers = { "taplo.toml", ".git" },
+})
+vim.lsp.enable("taplo")
+
+vim.lsp.config("yamlls", {
+  cmd = { "yaml-language-server", "--stdio" },
+  filetypes = { "yaml" },
+  root_markers = { ".git", "package.json" },
+  settings = {
+    yaml = {
+      validate = true,
+      hover = true,
+      completion = true,
+      format = { enable = true },
+      schemaStore = {
+        enable = true,
+        url = "https://www.schemastore.org/api/json/catalog.json",
+      },
+    },
+  },
+})
+vim.lsp.enable("yamlls")
+
+-- SQL (sqls). It has no formatter — and no completions without a DB connection
+-- in ~/.sqls/config.yml — so formatting goes through sqlfluff (Conform below).
+vim.lsp.config("sqls", {
+  cmd = { "sqls" },
+  filetypes = { "sql" },
+  root_markers = { ".git" },
+})
+vim.lsp.enable("sqls")
+
+-- Formatting: Conform. prettierd (then prettier) for the web stack, taplo for
+-- TOML, sqlfluff for SQL. Where no formatter is available (e.g. Astro, Go),
+-- Conform falls back to LSP formatting. <leader>cf uses this; the Go
+-- save-autocmd in LspAttach still formats via gopls directly.
+local web_prettier = { "prettierd", "prettier", stop_after_first = true, lsp_format = "fallback" }
+require("conform").setup({
+  formatters_by_ft = {
+    javascript = web_prettier,
+    typescript = web_prettier,
+    javascriptreact = web_prettier,
+    typescriptreact = web_prettier,
+    json = web_prettier,
+    jsonc = web_prettier,
+    css = web_prettier,
+    scss = web_prettier,
+    less = web_prettier,
+    yaml = web_prettier,
+    astro = { lsp_format = "prefer" },
+    toml = { "taplo", lsp_format = "fallback" },
+    sql = { "sqlfluff", lsp_format = "fallback" },
+  },
+})
 
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
@@ -508,8 +618,9 @@ map("n", "[t", function()
 end, { desc = "Previous TODO/FIXME" })
 
 -- Code (LSP): gd/grn/gra/grr/gri/grt/K are built-in defaults in 0.13
+-- Formatting goes through Conform (prettierd/taplo/sqlfluff, LSP as fallback).
 map("n", "<leader>cf", function()
-  vim.lsp.buf.format({ async = true })
+  require("conform").format({ async = true, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 map("n", "<leader>cc", vim.lsp.codelens.run, { desc = "Run codelens" })
 
