@@ -44,13 +44,17 @@ backup_if_real() {
 }
 for f in ~/.zshrc ~/.zprofile ~/.gitconfig ~/.config/nvim ~/.config/ghostty \
          ~/.config/tmux ~/.config/starship.toml ~/.config/aerospace \
-         ~/.config/linearmouse; do
+         ~/.config/linearmouse \
+         "$HOME/Library/Application Support/Spaceman/config.toml"; do
   backup_if_real "$f"
 done
 
 # 5. Deploy configs (lazygit intentionally NOT stowed — machine-local, see README)
 echo "Stowing packages…"
 stow -t "$HOME" zsh git nvim ghostty tmux starship linearmouse aerospace
+# Spaceman separately with --no-folding: symlink only config.toml, so the rest of
+# ~/Library/Application Support/Spaceman/ (logs, window state) stays machine-local
+stow --no-folding -t "$HOME" spaceman
 
 # 6. Node via fnm + pnpm via corepack
 if command -v fnm >/dev/null 2>&1; then

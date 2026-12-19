@@ -11,10 +11,12 @@ install:
 # Deploy all stow packages to $HOME
 stow:
     stow -t ~ zsh git nvim ghostty tmux starship linearmouse aerospace
+    stow --no-folding -t ~ spaceman
 
 # Remove all stow symlinks
 unstow:
     stow -D -t ~ zsh git nvim ghostty tmux starship linearmouse aerospace
+    stow -D --no-folding -t ~ spaceman
 
 # Re-stow a single package (usage: just restow nvim)
 restow pkg:

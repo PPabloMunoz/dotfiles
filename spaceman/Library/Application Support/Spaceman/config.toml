@@ -1,0 +1,37 @@
+# Spaceman configuration.
+version = 1
+
+[settings]
+menu_bar_icon = "compact"
+mouse_follows_focus = "window"
+
+[settings.gaps]
+inner = 5
+top = 5
+bottom = 5
+left = 5
+right = 5
+
+[[rules]]
+bundle_id = "com.mitchellh.ghostty"
+action = "route"
+workspace = 1
+
+[[rules]]
+bundle_id = "dev.nolight.sonora"
+action = "route"
+workspace = 4
+
+[[rules]]
+bundle_id = "dev.txchen.govault"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[labs]
+focus_border = true
+dim_inactive_displays = true
+window_overlay = true
+activity = true

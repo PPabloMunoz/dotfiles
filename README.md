@@ -16,6 +16,7 @@ Each config is its own package directory at the repo root; stow symlinks it into
 ├── linearmouse/                  → ~/.config/linearmouse/
 ├── tmux/                         → ~/.config/tmux/
 ├── starship/                     → ~/.config/starship.toml
+├── spaceman/                     → ~/Library/Application Support/Spaceman/config.toml
 ├── Brewfile                      → Homebrew packages (not stowed)
 ├── install.sh                    → Full bootstrap (not stowed)
 ├── macos.sh                      → macOS `defaults` (not stowed)
@@ -28,6 +29,7 @@ Not tracked (machine-local, copy manually if needed):
 - `~/.zshrc.local` — generated blocks (Bun, pnpm, Kiri); sourced by `.zshrc` if present
 - `~/.gitconfig-university` — referenced by the `includeIf` in `git/.gitconfig`
 - *OpenMono Nerd* font — not in Homebrew; install manually for Ghostty
+- `~/Library/Application Support/Spaceman/` (except `config.toml`) — Spaceman state/logs (`parked-windows.json`, `agent.log`, `journal.jsonl`, …); only `config.toml` is stowed, with `--no-folding`
 
 ## Getting started
 
@@ -49,12 +51,14 @@ brew bundle
 mkdir -p ~/.dotfiles-backup
 for f in ~/.zshrc ~/.zprofile ~/.gitconfig ~/.config/nvim ~/.config/ghostty \
          ~/.config/tmux ~/.config/starship.toml ~/.config/aerospace \
-         ~/.config/linearmouse; do
+         ~/.config/linearmouse \
+         "$HOME/Library/Application Support/Spaceman/config.toml"; do
   [ -e "$f" ] && [ ! -L "$f" ] && mv "$f" ~/.dotfiles-backup/
 done
 
 # Deploy
 stow -t ~ zsh git nvim ghostty tmux starship linearmouse aerospace  # aerospace: macOS only
+stow --no-folding -t ~ spaceman  # only config.toml; rest of the Spaceman dir is machine-local state
 
 # Node: fnm is canonical (no brew node/pnpm)
 fnm install --lts && fnm default lts-latest && corepack enable
@@ -69,6 +73,7 @@ fnm install --lts && fnm default lts-latest && corepack enable
 
 ```sh
 stow -t ~ zsh git nvim ghostty tmux starship linearmouse aerospace  # deploy all
+stow --no-folding -t ~ spaceman  # deploy Spaceman config only (don't symlink its state dir)
 stow -t ~ git                # deploy one package
 stow -D -t ~ nvim            # unstow one package
 stow -R -t ~ nvim            # re-stow
