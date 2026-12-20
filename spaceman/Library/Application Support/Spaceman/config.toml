@@ -43,6 +43,14 @@ action = "float"
 bundle_id = "com.bitwarden.desktop"
 action = "float"
 
+[[rules]]
+bundle_id = "com.cloudflare.1dot1dot1dot1.macos"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.iCal"
+action = "float"
+
 [labs]
 focus_border = true
 dim_inactive_displays = true
